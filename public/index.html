@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+	<title>Word Race — 5 Rounds</title>
+	<link rel="icon" href="/favicon.ico" />
+	<link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+	<header id="statusBar" class="sticky">
+		<div class="brand">Word Race</div>
+		<div class="status">
+			<span id="connDot" class="dot offline"></span>
+      <span id="connText">Connecting…</span>
+      <span class="sep">•</span>
+      <span>Round <span id="roundNum">1</span>/5</span>
+      <span class="sep">•</span>
+      <span>Word length: <span id="wordLen">4</span></span>
+      <span class="sep">•</span>
+      <span>Players: <span id="playerCount">0</span></span>
+    </div>
+  </header>
+
+<div id="roundBanner" class="banner hidden">
+  <strong>Round over!</strong>
+  Next round starts in <span id="roundCountdown">15</span> seconds…
+</div>
+
+
+  <main id="layout">
+    <section id="playArea" class="card">
+      <div class="row">
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" maxlength="16" placeholder="Enter name (max 16)" />
+        <button id="saveNameBtn" class="pill">Save</button>
+      </div>
+
+      <div id="startWordRow" class="letterRow"></div>
+      <div id="guessesCol"></div>
+
+      <div class="row guessRow">
+        <input id="guessInput" placeholder="Type your guess and press Enter" autocomplete="off" />
+        <button id="guessBtn" class="primary">Guess</button>
+      </div>
+
+      <div id="alphaRow" class="alphaRow"></div>
+    </section>
+
+    <aside id="sideCol">
+      <section id="leaderboard" class="card">
+        <h3>Leaderboard (Top 10)</h3>
+        <ol id="lbList" class="lb"></ol>
+      </section>
+
+      <section id="eventLog" class="card">
+        <h3>Game Events</h3>
+        <div id="logInner" class="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="winnerModal" class="modal hidden">
+    <div class="modalInner">
+      <h2>Game Over</h2>
+      <p id="winnerText">Winner…</p>
+      <p class="small">Restarting in <span id="restartTimer">15</span> seconds.</p>
+      <canvas id="confettiCanvas"></canvas>
+      <button id="closeModal" class="pill">Close</button>
+    </div>
+  </div>
+
+  <footer class="tiny">
+    <span>Light & colorful. Mobile-first. WebSocket-powered.</span>
+  </footer>
+
+  <script src="/client.js"></script>
+</body>
+</html>
